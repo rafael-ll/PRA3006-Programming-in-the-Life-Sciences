@@ -118,7 +118,7 @@ fetch("query.rq")
             .data(nodes)
             .enter()
             .append("circle")
-            .attr("r", d => 5 + Math.sqrt(d.degree) * 2)
+            .attr("r", d => 2 + d.degree * 0.6)
             .attr("fill", d => d.type === "gene" ? "steelblue" : "orange");
 
         // Add labels when hovering over nodes
