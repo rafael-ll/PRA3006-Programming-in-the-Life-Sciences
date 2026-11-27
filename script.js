@@ -60,7 +60,7 @@ fetch("query.rq")
             ).length;
         }
 
-        // Find the most connected genes
+        // Find the 10 most connected genes (hub nodes)
         let topGenes = nodes
             .filter(n => n.type === "gene")
             .sort((a, b) => b.degree - a.degree)
