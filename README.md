@@ -20,13 +20,13 @@ The results are visualized using a force-directed network graph implemented with
 - Orange nodes represent biological processes.
 - Links represent relationships between genes and biological processes.
 - Node size increases with node degree, allowing hub nodes to be visually identified.
-- # Hovering over a node displays its name.
+- #### Hovering over a node displays its name.
 
 The visualization follows the standard D3 force-directed graph approach and was adapted with AI assistance to distinguish between genes and biological processes, adjust node size according to degree, and keep nodes within the visualization boundaries.
 
 The network allows us to explore shared biological functions among T1D-associated genes and identify highly connected genes and biological processes. However, further biological investigation is required to determine the significance of these relationships.
 
-## References
+# References
 
 Wikidata SPARQL Query Service
 
