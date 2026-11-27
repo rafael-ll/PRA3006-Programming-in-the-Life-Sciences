@@ -53,6 +53,39 @@ fetch("query.rq")
             });
         }
         // THE FOLLOWING PART IS FOR D3 VISUALIZATION
+
+        // Count connections for each node
+        for (let n of nodes) {
+            n.degree = links.filter(link =>
+                link.source === n.id || link.target === n.id
+            ).length;
+        }
+
+        // Find the most connected genes
+        let topGenes = nodes
+            .filter(n => n.type === "gene")
+            .sort((a, b) => b.degree - a.degree)
+            .slice(0, 10);
+
+        // Find the most connected biological processes
+        let topProcesses = nodes
+            .filter(n => n.type === "process")
+            .sort((a, b) => b.degree - a.degree)
+            .slice(0, 10);
+
+        console.log("Top 10 gene hubs:");
+        console.table(topGenes.map(n => ({
+            Gene: n.name,
+            Connections: n.degree
+        })));
+
+        console.log("Top 10 biological process hubs:");
+        console.table(topProcesses.map(n => ({
+            Process: n.name,
+            Connections: n.degree
+        })));
+
+        
         // Display network information in the console
         console.log("Total nodes:", nodes.length);
         console.log("Total links:", links.length);
@@ -81,7 +114,7 @@ fetch("query.rq")
             .data(nodes)
             .enter()
             .append("circle")
-            .attr("r", 7)
+            .attr("r", d => 5 + Math.sqrt(d.degree) * 2)
             .attr("fill", d => d.type === "gene" ? "steelblue" : "orange");
 
         // Add labels when hovering over nodes
