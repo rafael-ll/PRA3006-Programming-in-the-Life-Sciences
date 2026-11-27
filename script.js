@@ -52,7 +52,6 @@ fetch("query.rq")
                 target: "process:" + item.process.value
             });
         }
-        // THE FOLLOWING PART IS FOR D3 VISUALIZATION
 
         // Count connections for each node
         for (let n of nodes) {
@@ -98,43 +97,50 @@ fetch("query.rq")
         let width = 1000;
         let height = 750;
 
-        // Create an SVG inside the network div
-        let svg = d3.select("#network")
-            .append("svg")
-            .attr("viewBox", `0 0 ${width} ${height}`)
-            .attr("width", "100%")
-            .style("height", "auto");
+        
 
-        // Draw links between genes and processes
-        let link = svg.selectAll("line")
-            .data(links)
-            .enter()
-            .append("line")
-            .attr("stroke", "#999")
-            .attr("stroke-opacity", 0.5);
+      // Force-directed network based on the D3 force simulation API
+// Reference: https://d3js.org/d3-force
+// Example: https://observablehq.com/@d3/force-directed-graph
 
-        // Draw nodes
-        let node = svg.selectAll("circle")
-            .data(nodes)
-            .enter()
-            .append("circle")
-            .attr("r", d => 2 + d.degree * 0.6)
-            .attr("fill", d => d.type === "gene" ? "steelblue" : "orange");
+// Create the force simulation
+const simulation = d3.forceSimulation(nodes)
+    .force("link", d3.forceLink(links)
+        .id(d => d.id)
+        .distance(80))
+    .force("charge", d3.forceManyBody().strength(-100))
+    .force("center", d3.forceCenter(width / 2, height / 2))
+    .on("tick", ticked);
 
-        // Add labels when hovering over nodes
-        node.append("title")
-            .text(d => d.name);
+// Create the SVG container
+const svg = d3.select("#network")
+    .append("svg")
+    .attr("viewBox", [0, 0, width, height])
+    .attr("width", "100%")
+    .style("height", "auto");
 
-        // Create the force-directed simulation
-        let simulation = d3.forceSimulation(nodes)
-            .force("link", d3.forceLink(links)
-                .id(d => d.id)
-                .distance(80))
-            .force("charge", d3.forceManyBody().strength(-100))
-            .force("center", d3.forceCenter(width / 2, height / 2));
+// Add links
+const link = svg.append("g")
+    .attr("stroke", "#999")
+    .attr("stroke-opacity", 0.5)
+    .selectAll("line")
+    .data(links)
+    .join("line");
 
-        // Update positions as the simulation runs
-  simulation.on("tick", () => {
+// Add nodes
+const node = svg.append("g")
+    .selectAll("circle")
+    .data(nodes)
+    .join("circle")
+    .attr("r", d => 2 + d.degree * 0.6)
+    .attr("fill", d => d.type === "gene" ? "steelblue" : "orange");
+
+// Add node labels
+node.append("title")
+    .text(d => d.name);
+
+// Update positions at every simulation tick
+function ticked() {
 
     // Keep nodes inside the SVG
     for (let d of nodes) {
@@ -142,16 +148,15 @@ fetch("query.rq")
         d.y = Math.max(20, Math.min(height - 20, d.y));
     }
 
-    // Update link positions
     link
         .attr("x1", d => d.source.x)
         .attr("y1", d => d.source.y)
         .attr("x2", d => d.target.x)
         .attr("y2", d => d.target.y);
 
-    // Update node positions
     node
         .attr("cx", d => d.x)
         .attr("cy", d => d.y);
+}
+
 });
-    });
