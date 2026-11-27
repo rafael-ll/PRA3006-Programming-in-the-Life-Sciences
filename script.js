@@ -79,11 +79,15 @@ fetch("query.rq")
             Connections: n.degree
         })));
 
+        console.log("Top 10 gene hubs:");
+        for (let n of topGenes) {
+            console.log(n.name + ": " + n.degree);
+        }
+
         console.log("Top 10 biological process hubs:");
-        console.table(topProcesses.map(n => ({
-            Process: n.name,
-            Connections: n.degree
-        })));
+        for (let n of topProcesses) {
+            console.log(n.name + ": " + n.degree);
+        }
 
         
         // Display network information in the console
@@ -99,7 +103,7 @@ fetch("query.rq")
             .append("svg")
             .attr("viewBox", `0 0 ${width} ${height}`)
             .attr("width", "100%")
-            .attr("height", "auto");
+            .style("height", "auto");
 
         // Draw links between genes and processes
         let link = svg.selectAll("line")
