@@ -2,10 +2,34 @@
 https://rafael-ll.github.io/PRA3006-Programming-in-the-Life-Sciences/ 
 Some genes are associated with an increased risk of T1D. Assessing these genes by their biological functions may reveal functional relationship and help characterize the disease phenotype.
 
-Wikidata is used as the SPARQL endpoint for biological information. The queries use properties P2293 (genetic association), P688 (encodes), and P682 (biological process).
+ # Data retrieval
 
-So far the HTML page was updated using JavaScript and SPARQL to show genes associated with T1D and their biological processes. The query returns genes with their respective biological processes, with the requirement that every biological process is linked to at least two T1D-related genes. 265 results were found. 
+Wikidata is used as the SPARQL endpoint for biological information. The query uses properties P2293 (genetic association), P688 (encodes), and P682 (biological process).
 
-The significance of the results from the query are unknown, however conclusions can be drawn from clustering the genes with the obtained processes.
+The HTML page uses JavaScript to retrieve the results of the SPARQL query. The query returns genes with their respective biological processes, with the requirement that every biological process is linked to at least two T1D-associated genes. A total of 265 gene–process relationships were retrieved.
 
-D3 visualization will be added next in the form of a network with nodes and links.
+# Network analysis
+
+JavaScript is used to organize the results into nodes and links and calculate the degree of each node. The ten most connected genes and biological processes are identified based on their degree and displayed in the browser console.
+
+# D3 visualization
+
+The results are visualized using a force-directed network graph implemented with D3.js.
+
+- Blue nodes represent T1D-associated genes.
+- Orange nodes represent biological processes.
+- Links represent relationships between genes and biological processes.
+- Node size increases with node degree, allowing hub nodes to be visually identified.
+- # Hovering over a node displays its name.
+
+The visualization follows the standard D3 force-directed graph approach and was adapted with AI assistance to distinguish between genes and biological processes, adjust node size according to degree, and keep nodes within the visualization boundaries.
+
+The network allows us to explore shared biological functions among T1D-associated genes and identify highly connected genes and biological processes. However, further biological investigation is required to determine the significance of these relationships.
+
+## References
+
+Wikidata SPARQL Query Service
+
+D3.js – Force-directed graph example
+
+D3.js – Force simulation documentation
