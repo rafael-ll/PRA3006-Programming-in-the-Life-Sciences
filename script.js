@@ -1,4 +1,4 @@
-// Load the SPARQL query from the separate file
+// LOADING THE SPARQL QUERY
 fetch("query.rq")
     .then(function (response) {
         return response.text();
@@ -15,12 +15,16 @@ fetch("query.rq")
     })
     .then(function (data) {
 
-        // Access the results
+        
         let results = data.results.bindings;
 
         // Check the retrieved data in the console
         console.log("Gene-process relationships:", results.length);
 
+
+// _____________________________________________________________
+        //    CREATING NODES AND LINKS
+        
         // Create arrays for nodes and links
         let nodes = [];
         let links = [];
@@ -74,9 +78,8 @@ fetch("query.rq")
             });
         }
 
-
-
-        // Node degree
+//___________________________________________________________
+                // CALCULATING NODE DEGREE
         for (let node of nodes) {
 
             let count = 0;
@@ -91,6 +94,10 @@ fetch("query.rq")
             node.degree = count;
         }
 
+
+//______________________________________________________
+        //       SEPARATING GENES AND PROCESSES
+        
         // Create separate arrays
         let genes = [];
         let processes = [];
@@ -107,6 +114,9 @@ fetch("query.rq")
             }
         }
 
+//__________________________________________________________________
+        // SORTING AND IDENTIFYING HUBS
+        
         // Sort genes from highest to lowest degree
         genes.sort(function (geneA, geneB) {
             return geneB.degree - geneA.degree;
@@ -158,6 +168,9 @@ fetch("query.rq")
         let height = 750;
 
 
+//_______________________________________________________
+
+        //           D3 VISUALIZATION
 
         // Force-directed network based on the D3 force simulation API
         // Reference: https://d3js.org/d3-force
