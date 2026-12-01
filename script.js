@@ -74,21 +74,7 @@ fetch("query.rq")
     });
 }
 
-            // Add each biological process only once
-            if (!nodes.some(node => node.id === "process:" + item.process.value)) {
-                nodes.push({
-                    id: "process:" + item.process.value,
-                    name: process,
-                    type: "process"
-                });
-            }
 
-            // Connect the gene to its biological process
-            links.push({
-                source: "gene:" + item.gene.value,
-                target: "process:" + item.process.value
-            });
-        }
 
         // Node degree
         for (let node of nodes) {
