@@ -26,6 +26,17 @@ The visualization follows the standard D3 force-directed graph approach and was 
 
 The network allows us to explore shared biological functions among T1D-associated genes and identify highly connected genes and biological processes. However, further biological investigation is required to determine the significance of these relationships.
 
+# Results and limitations
+
+A total of 265 gene–biological process relationships were retrieved from Wikidata. The network allows us to identify biological processes shared among T1D-associated genes, as well as genes involved in multiple biological processes.
+
+The relatively limited number of genes and biological processes may be explained by the availability of biological information in Wikidata and the filtering criteria of the SPARQL query. Only biological processes shared by at least two T1D-associated genes are included.
+
+Among the most connected genes were ERBB4, IL2 and IL6, while regulation of transcription and signal transduction were among the most connected biological processes. These results may provide insight into shared molecular mechanisms associated with T1D.
+
+However, a higher node degree does not necessarily indicate greater importance in disease development, as some genes may be more extensively studied and annotated than others. Further investigation is needed to determine the biological significance of these relationships.
+
+
 ## References
 - https://observablehq.com/@d3/force-directed-graph
 - https://d3js.org/d3-force
