@@ -27,17 +27,52 @@ fetch("query.rq")
 
         // Convert gene-process relationships into network data
         for (let item of results) {
-            let gene = item.geneLabel.value;
-            let process = item.processLabel.value;
 
-            // Add each gene only once
-            if (!nodes.some(node => node.id === "gene:" + item.gene.value)) {
-                nodes.push({
-                    id: "gene:" + item.gene.value,
-                    name: gene,
-                    type: "gene"
-                });
-            }
+    let gene = item.geneLabel.value;
+    let process = item.processLabel.value;
+
+    let geneID = "gene:" + item.gene.value;
+    let processID = "process:" + item.process.value;
+
+    let geneExists = false;
+    let processExists = false;
+
+    // Check whether the nodes already exist
+    for (let node of nodes) {
+
+        if (node.id === geneID) {
+            geneExists = true;
+        }
+
+        if (node.id === processID) {
+            processExists = true;
+        }
+    }
+
+    // Add each gene only once
+    if (geneExists === false) {
+        nodes.push({
+            id: geneID,
+            name: gene,
+            type: "gene"
+        });
+    }
+
+    // Add each biological process only once
+    if (processExists === false) {
+        nodes.push({
+            id: processID,
+            name: process,
+            type: "process"
+        });
+    }
+
+    // Connect the gene to its biological process
+    links.push({
+        source: geneID,
+        target: processID
+    });
+}
 
             // Add each biological process only once
             if (!nodes.some(node => node.id === "process:" + item.process.value)) {
@@ -55,40 +90,77 @@ fetch("query.rq")
             });
         }
 
-        // Count connections for each node
-        for (let n of nodes) {
-            n.degree = links.filter(link =>
-                link.source === n.id || link.target === n.id
-            ).length;
+        // Node degree
+        for (let node of nodes) {
+
+    let count = 0;
+
+    for (let link of links) {
+
+        if (link.source === node.id || link.target === node.id) {
+            count = count + 1;
         }
+    }
 
-        // Find the 10 most connected genes (hub nodes)
-        let topGenes = nodes
-            .filter(n => n.type === "gene")
-            .sort((a, b) => b.degree - a.degree)
-            .slice(0, 10);
+    node.degree = count;
+}
 
-        // Find the most connected biological processes
-        let topProcesses = nodes
-            .filter(n => n.type === "process")
-            .sort((a, b) => b.degree - a.degree)
-            .slice(0, 10);
+// Create separate arrays
+let genes = [];
+let processes = [];
 
-        console.log("Top 10 gene hubs:");
-        console.table(topGenes.map(n => ({
-            Gene: n.name,
-            Connections: n.degree
-        })));
+// Separate genes and biological processes
+for (let node of nodes) {
 
-        console.log("Top 10 gene hubs:");
-        for (let n of topGenes) {
-            console.log(n.name + ": " + n.degree);
-        }
+    if (node.type === "gene") {
+        genes.push(node);
+    }
 
-        console.log("Top 10 biological process hubs:");
-        for (let n of topProcesses) {
-            console.log(n.name + ": " + n.degree);
-        }
+    if (node.type === "process") {
+        processes.push(node);
+    }
+}
+
+// Sort genes from highest to lowest degree
+genes.sort(function(geneA, geneB) {
+    return geneB.degree - geneA.degree;
+});
+
+// Sort processes from highest to lowest degree
+processes.sort(function(processA, processB) {
+    return processB.degree - processA.degree;
+});
+
+// Select the first 10 Hubs
+let topGenes = genes.slice(0, 10);
+let topProcesses = processes.slice(0, 10);
+
+        // Create a table for genes
+let geneTable = [];
+
+for (let gene of topGenes) {
+    geneTable.push({
+        Gene: gene.name,
+        Connections: gene.degree
+    });
+}
+
+// Create a table for biological processes
+let processTable = [];
+
+for (let process of topProcesses) {
+    processTable.push({
+        Process: process.name,
+        Connections: process.degree
+    });
+}
+
+// Display both tables
+console.log("Top 10 gene hubs:");
+console.table(geneTable);
+
+console.log("Top 10 biological process hubs:");
+console.table(processTable);
 
         
         // Display network information in the console
