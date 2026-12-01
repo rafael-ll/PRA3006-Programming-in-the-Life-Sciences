@@ -1,24 +1,24 @@
 // Load the SPARQL query from the separate file
 fetch("query.rq")
-    .then(function(response) {
+    .then(function (response) {
         return response.text();
     })
-    .then(function(query) {
+    .then(function (query) {
 
         let url = "https://query.wikidata.org/sparql?query="
             + encodeURIComponent(query) + "&format=json";
 
         return fetch(url);
     })
-    .then(function(response) {
+    .then(function (response) {
         return response.json();
     })
-    .then(function(data) {
+    .then(function (data) {
 
         // Access the results
         let results = data.results.bindings;
 
-         // Check the retrieved data in the console
+        // Check the retrieved data in the console
         console.log("Gene-process relationships:", results.length);
 
         // Create arrays for nodes and links
@@ -28,127 +28,127 @@ fetch("query.rq")
         // Convert gene-process relationships into network data
         for (let item of results) {
 
-    let gene = item.geneLabel.value;
-    let process = item.processLabel.value;
+            let gene = item.geneLabel.value;
+            let process = item.processLabel.value;
 
-    let geneID = "gene:" + item.gene.value;
-    let processID = "process:" + item.process.value;
+            let geneID = "gene:" + item.gene.value;
+            let processID = "process:" + item.process.value;
 
-    let geneExists = false;
-    let processExists = false;
+            let geneExists = false;
+            let processExists = false;
 
-    // Check whether the nodes already exist
-    for (let node of nodes) {
+            // Check whether the nodes already exist
+            for (let node of nodes) {
 
-        if (node.id === geneID) {
-            geneExists = true;
+                if (node.id === geneID) {
+                    geneExists = true;
+                }
+
+                if (node.id === processID) {
+                    processExists = true;
+                }
+            }
+
+            // Add each gene only once
+            if (geneExists === false) {
+                nodes.push({
+                    id: geneID,
+                    name: gene,
+                    type: "gene"
+                });
+            }
+
+            // Add each biological process only once
+            if (processExists === false) {
+                nodes.push({
+                    id: processID,
+                    name: process,
+                    type: "process"
+                });
+            }
+
+            // Connect the gene to its biological process
+            links.push({
+                source: geneID,
+                target: processID
+            });
         }
-
-        if (node.id === processID) {
-            processExists = true;
-        }
-    }
-
-    // Add each gene only once
-    if (geneExists === false) {
-        nodes.push({
-            id: geneID,
-            name: gene,
-            type: "gene"
-        });
-    }
-
-    // Add each biological process only once
-    if (processExists === false) {
-        nodes.push({
-            id: processID,
-            name: process,
-            type: "process"
-        });
-    }
-
-    // Connect the gene to its biological process
-    links.push({
-        source: geneID,
-        target: processID
-    });
-}
 
 
 
         // Node degree
         for (let node of nodes) {
 
-    let count = 0;
+            let count = 0;
 
-    for (let link of links) {
+            for (let link of links) {
 
-        if (link.source === node.id || link.target === node.id) {
-            count = count + 1;
+                if (link.source === node.id || link.target === node.id) {
+                    count = count + 1;
+                }
+            }
+
+            node.degree = count;
         }
-    }
 
-    node.degree = count;
-}
+        // Create separate arrays
+        let genes = [];
+        let processes = [];
 
-// Create separate arrays
-let genes = [];
-let processes = [];
+        // Separate genes and biological processes
+        for (let node of nodes) {
 
-// Separate genes and biological processes
-for (let node of nodes) {
+            if (node.type === "gene") {
+                genes.push(node);
+            }
 
-    if (node.type === "gene") {
-        genes.push(node);
-    }
+            if (node.type === "process") {
+                processes.push(node);
+            }
+        }
 
-    if (node.type === "process") {
-        processes.push(node);
-    }
-}
+        // Sort genes from highest to lowest degree
+        genes.sort(function (geneA, geneB) {
+            return geneB.degree - geneA.degree;
+        });
 
-// Sort genes from highest to lowest degree
-genes.sort(function(geneA, geneB) {
-    return geneB.degree - geneA.degree;
-});
+        // Sort processes from highest to lowest degree
+        processes.sort(function (processA, processB) {
+            return processB.degree - processA.degree;
+        });
 
-// Sort processes from highest to lowest degree
-processes.sort(function(processA, processB) {
-    return processB.degree - processA.degree;
-});
-
-// Select the first 10 Hubs
-let topGenes = genes.slice(0, 10);
-let topProcesses = processes.slice(0, 10);
+        // Select the first 10 Hubs
+        let topGenes = genes.slice(0, 10);
+        let topProcesses = processes.slice(0, 10);
 
         // Create a table for genes
-let geneTable = [];
+        let geneTable = [];
 
-for (let gene of topGenes) {
-    geneTable.push({
-        Gene: gene.name,
-        Connections: gene.degree
-    });
-}
+        for (let gene of topGenes) {
+            geneTable.push({
+                Gene: gene.name,
+                Connections: gene.degree
+            });
+        }
 
-// Create a table for biological processes
-let processTable = [];
+        // Create a table for biological processes
+        let processTable = [];
 
-for (let process of topProcesses) {
-    processTable.push({
-        Process: process.name,
-        Connections: process.degree
-    });
-}
+        for (let process of topProcesses) {
+            processTable.push({
+                Process: process.name,
+                Connections: process.degree
+            });
+        }
 
-// Display both tables
-console.log("Top 10 gene hubs:");
-console.table(geneTable);
+        // Display both tables
+        console.log("Top 10 gene hubs:");
+        console.table(geneTable);
 
-console.log("Top 10 biological process hubs:");
-console.table(processTable);
+        console.log("Top 10 biological process hubs:");
+        console.table(processTable);
 
-        
+
         // Display network information in the console
         console.log("Total nodes:", nodes.length);
         console.log("Total links:", links.length);
@@ -157,66 +157,66 @@ console.table(processTable);
         let width = 1000;
         let height = 750;
 
-        
 
-      // Force-directed network based on the D3 force simulation API
-// Reference: https://d3js.org/d3-force
-// Example: https://observablehq.com/@d3/force-directed-graph
 
-// Create the force simulation
-const simulation = d3.forceSimulation(nodes)
-    .force("link", d3.forceLink(links)
-        .id(d => d.id)
-        .distance(80))
-    .force("charge", d3.forceManyBody().strength(-100))
-    .force("center", d3.forceCenter(width / 2, height / 2))
-    .on("tick", ticked);
+        // Force-directed network based on the D3 force simulation API
+        // Reference: https://d3js.org/d3-force
+        // Example: https://observablehq.com/@d3/force-directed-graph
 
-// Create the SVG container
-const svg = d3.select("#network")
-    .append("svg")
-    .attr("viewBox", [0, 0, width, height])
-    .attr("width", "100%")
-    .style("height", "auto");
+        // Create the force simulation
+        const simulation = d3.forceSimulation(nodes)
+            .force("link", d3.forceLink(links)
+                .id(d => d.id)
+                .distance(80))
+            .force("charge", d3.forceManyBody().strength(-100))
+            .force("center", d3.forceCenter(width / 2, height / 2))
+            .on("tick", ticked);
 
-// Add links
-const link = svg.append("g")
-    .attr("stroke", "#999")
-    .attr("stroke-opacity", 0.5)
-    .selectAll("line")
-    .data(links)
-    .join("line");
+        // Create the SVG container
+        const svg = d3.select("#network")
+            .append("svg")
+            .attr("viewBox", [0, 0, width, height])
+            .attr("width", "100%")
+            .style("height", "auto");
 
-// Add nodes
-const node = svg.append("g")
-    .selectAll("circle")
-    .data(nodes)
-    .join("circle")
-    .attr("r", d => 2 + d.degree * 0.6)
-    .attr("fill", d => d.type === "gene" ? "steelblue" : "orange");
+        // Add links
+        const link = svg.append("g")
+            .attr("stroke", "#999")
+            .attr("stroke-opacity", 0.5)
+            .selectAll("line")
+            .data(links)
+            .join("line");
 
-// Add node labels
-node.append("title")
-    .text(d => d.name);
+        // Add nodes
+        const node = svg.append("g")
+            .selectAll("circle")
+            .data(nodes)
+            .join("circle")
+            .attr("r", d => 2 + d.degree * 0.6)
+            .attr("fill", d => d.type === "gene" ? "steelblue" : "orange");
 
-// Update positions at every simulation tick
-function ticked() {
+        // Add node labels
+        node.append("title")
+            .text(d => d.name);
 
-    // Keep nodes inside the SVG
-    for (let d of nodes) {
-        d.x = Math.max(20, Math.min(width - 20, d.x));
-        d.y = Math.max(20, Math.min(height - 20, d.y));
-    }
+        // Update positions at every simulation tick
+        function ticked() {
 
-    link
-        .attr("x1", d => d.source.x)
-        .attr("y1", d => d.source.y)
-        .attr("x2", d => d.target.x)
-        .attr("y2", d => d.target.y);
+            // Keep nodes inside the SVG
+            for (let d of nodes) {
+                d.x = Math.max(20, Math.min(width - 20, d.x));
+                d.y = Math.max(20, Math.min(height - 20, d.y));
+            }
 
-    node
-        .attr("cx", d => d.x)
-        .attr("cy", d => d.y);
-}
+            link
+                .attr("x1", d => d.source.x)
+                .attr("y1", d => d.source.y)
+                .attr("x2", d => d.target.x)
+                .attr("y2", d => d.target.y);
 
-});
+            node
+                .attr("cx", d => d.x)
+                .attr("cy", d => d.y);
+        }
+
+    });
