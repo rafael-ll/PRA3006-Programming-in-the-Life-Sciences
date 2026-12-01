@@ -1,17 +1,19 @@
 // Load the SPARQL query from the separate file
 fetch("query.rq")
-    .then(response => response.text())
-    .then(query => {
+    .then(function(response) {
+        return response.text();
+    })
+    .then(function(query) {
 
-        // Create the Wikidata URL
         let url = "https://query.wikidata.org/sparql?query="
             + encodeURIComponent(query) + "&format=json";
 
-        // Request results from Wikidata
         return fetch(url);
     })
-    .then(response => response.json())
-    .then(data => {
+    .then(function(response) {
+        return response.json();
+    })
+    .then(function(data) {
 
         // Access the results
         let results = data.results.bindings;
