@@ -15,6 +15,9 @@ fetch("query.rq")
     })
     .then(function (data) {
 
+        // Display the JSON on the website
+        document.getElementById("json-output").textContent =
+            JSON.stringify(data, null, 2);
         
         let results = data.results.bindings;
 
