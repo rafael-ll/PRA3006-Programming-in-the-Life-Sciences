@@ -14,7 +14,8 @@ fetch("query.rq")
         return response.json();
     })
     .then(function (data) {
-        
+
+        // Saving the results
         let results = data.results.bindings;
 
         // Check the retrieved data in the console
