@@ -1,4 +1,4 @@
-// LOADING THE SPARQL QUERY
+//         LOADING THE SPARQL QUERY
 fetch("query.rq")
     .then(function (response) {
         return response.text();
@@ -41,7 +41,7 @@ fetch("query.rq")
             let geneExists = false;
             let processExists = false;
 
-            // Check whether the nodes already exist
+                    // Checking whether the nodes already exist
             for (let node of nodes) {
 
                 if (node.id === geneID) {
@@ -53,7 +53,7 @@ fetch("query.rq")
                 }
             }
 
-            // Add each gene only once
+                    // Adding each gene into the  nodes
             if (geneExists === false) {
                 nodes.push({
                     id: geneID,
@@ -62,7 +62,7 @@ fetch("query.rq")
                 });
             }
 
-            // Add each biological process only once
+                    // Adding each process into the nodes
             if (processExists === false) {
                 nodes.push({
                     id: processID,
