@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Download Wikidata Results</title>
+</head>
+
+<body>
+    <h1>Wikidata Results</h1>
+
+    <a id="download">Download JSON</a>
+
+    <script>
+        fetch("query.rq")
+            .then(function (response) {
+                return response.text();
+            })
+            .then(function (query) {
+                let url = "https://query.wikidata.org/sparql?query="
+                    + encodeURIComponent(query) + "&format=json";
+
+                let link = document.getElementById("download");
+
+                link.href = url;
+            });
+    </script>
+</body>
+
+</html>
