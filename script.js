@@ -164,14 +164,14 @@ fetch("query.rq")
         console.log("Total nodes:", nodes.length);
         console.log("Total links:", links.length);
 
-        // Set visualization dimensions
-        let width = 1000;
-        let height = 750;
-
 
 //_______________________________________________________
 
         //           D3 VISUALIZATION
+        // Set visualization dimensions
+            let width = 1000;
+            let height = 750;
+        
 
         // Force-directed network based on the D3 force simulation API
         // Reference: https://d3js.org/d3-force
