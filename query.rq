@@ -30,5 +30,5 @@ WHERE {
         HAVING (COUNT(DISTINCT ?associatedGene) >= 2)
     }
 }
-ORDER BY ?processLabel ?geneLabel
+ORDER BY ?processLabel ?geneLabel #alphabetically
 LIMIT 1000 # rows
