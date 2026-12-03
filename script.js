@@ -97,7 +97,7 @@ fetch("query.rq")
 
 
 //______________________________________________________
-        //       SEPARATING GENES AND PROCESSES
+        //       SEPARATING GENES AND PROCESSES FOR HUBS
         
         // Create separate arrays
         let genes = [];
