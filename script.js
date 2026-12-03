@@ -53,7 +53,7 @@ fetch("query.rq")
                 }
             }
 
-                    // Adding each gene into the  nodes
+                    // Pushing each gene into the  nodes
             if (geneExists === false) {
                 nodes.push({
                     id: geneID,
@@ -62,7 +62,7 @@ fetch("query.rq")
                 });
             }
 
-                    // Adding each process into the nodes
+                    // Pushing each process into the nodes
             if (processExists === false) {
                 nodes.push({
                     id: processID,
@@ -71,7 +71,8 @@ fetch("query.rq")
                 });
             }
 
-            // Connect the gene to its biological process
+            // Connecting the gene to its biological process
+                  //     "source" and "target" were set by the reference
             links.push({
                 source: geneID,
                 target: processID
@@ -90,7 +91,7 @@ fetch("query.rq")
                     count = count + 1;
                 }
             }
-
+            // Node degree property
             node.degree = count;
         }
 
