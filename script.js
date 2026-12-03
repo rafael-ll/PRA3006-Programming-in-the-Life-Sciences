@@ -181,9 +181,9 @@ fetch("query.rq")
         const simulation = d3.forceSimulation(nodes)
             .force("link", d3.forceLink(links)
                 .id(d => d.id)
-                .distance(80))
-            .force("charge", d3.forceManyBody().strength(-100))
-            .force("center", d3.forceCenter(width / 2, height / 2))
+                .distance(80)) //  Link force - distance between  linked nodes
+            .force("charge", d3.forceManyBody().strength(-100)) //repulsive force between nodes
+            .force("center", d3.forceCenter(width / 2, height / 2)) // Center force: pulls the network toward the center
             .on("tick", ticked);
 
         // Create the SVG container
@@ -206,8 +206,8 @@ fetch("query.rq")
             .selectAll("circle")
             .data(nodes)
             .join("circle")
-            .attr("r", d => 2 + d.degree * 0.6)
-            .attr("fill", d => d.type === "gene" ? "steelblue" : "orange");
+            .attr("r", d => 2 + d.degree * 0.6) //radius of node based on degree
+            .attr("fill", d => d.type === "gene" ? "steelblue" : "orange"); //source:target colour
 
         // Add node labels
         node.append("title")
@@ -218,7 +218,7 @@ fetch("query.rq")
 
             // Keep nodes inside the SVG
             for (let d of nodes) {
-                d.x = Math.max(20, Math.min(width - 20, d.x));
+                d.x = Math.max(20, Math.min(width - 20, d.x));  //20 units inside each svg edge
                 d.y = Math.max(20, Math.min(height - 20, d.y));
             }
 
