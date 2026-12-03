@@ -1,16 +1,24 @@
+# select the variables to return as columns (without duplicates)
 SELECT DISTINCT ?gene ?geneLabel ?process ?processLabel
 WHERE {
+    #find genes associated with t1d
     wd:Q124407 wdt:P2293 ?gene.
 
+    #find proteins proteins encoded by those genes
     ?gene wdt:P688 ?protein.
+
+    #find bio processes of those proteins
     ?protein wdt:P682 ?process.
 
+    # retrieve readable names
     ?gene rdfs:label ?geneLabel.
     ?process rdfs:label ?processLabel.
 
+    #keep only english answers
     FILTER(LANG(?geneLabel) = "en")
     FILTER(LANG(?processLabel) = "en")
 
+    #subquery for shared biological processes
     {
         SELECT ?process
         WHERE {
