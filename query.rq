@@ -18,7 +18,7 @@ WHERE {
     FILTER(LANG(?geneLabel) = "en")
     FILTER(LANG(?processLabel) = "en")
 
-    #subquery for shared biological processes
+    #subquery for filtering non-shared biological processes
     {
         SELECT ?process
         WHERE {
@@ -31,4 +31,4 @@ WHERE {
     }
 }
 ORDER BY ?processLabel ?geneLabel
-LIMIT 1000
+LIMIT 1000 # rows
