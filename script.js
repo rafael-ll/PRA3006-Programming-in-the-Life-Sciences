@@ -207,7 +207,7 @@ fetch("query.rq")
             .data(nodes)
             .join("circle")
             .attr("r", d => 2 + d.degree * 0.6) //radius of node based on degree
-            .attr("fill", d => d.type === "gene" ? "blue" : "orange"); //source:target colour
+            .attr("fill", d => d.type === "gene" ? "steelblue" : "orange"); //source:target colour
 
         // Add node labels
         node.append("title")
