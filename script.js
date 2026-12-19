@@ -160,6 +160,29 @@ fetch("query.rq")
         console.table(processTable);
 
 
+        // Display gene hubs in HTML (Addition for extra assignment)
+        let geneHTML = document.getElementById("geneTable");
+
+        for (let gene of geneTable) {
+
+            let row = geneHTML.insertRow();
+
+            row.insertCell().textContent = gene.Gene;
+            row.insertCell().textContent = gene.Connections;
+        }
+
+        // Display biological process hubs in HTML (Addition for extra assignment)
+        let processHTML = document.getElementById("processTable");
+
+        for (let process of processTable) {
+
+            let row = processHTML.insertRow();
+
+                row.insertCell().textContent = process.Process;
+                row.insertCell().textContent = process.Connections;
+    }
+
+
         // Display network information in the console
         console.log("Total nodes:", nodes.length);
         console.log("Total links:", links.length);
